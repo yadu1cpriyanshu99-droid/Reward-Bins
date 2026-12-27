@@ -1,0 +1,68 @@
+<style>
+<style>
+.rb-wrap{font-family:Arial,sans-serif;max-width:480px;margin:0 auto}
+.rb-hero{text-align:center;padding:2rem 1rem 1.5rem;background:#E1F5EE;border-radius:12px}
+.rb-btn{display:inline-block;background:#0F6E56;color:#ffffff;font-weight:500;font-size:16px;padding:12px 28px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;margin-top:1rem}
+.rb-btn:hover{background:#085041}
+.rb-card{background:#F5F5F0;border:0.5px solid #ddd;border-radius:12px;padding:1rem 1.25rem;margin-bottom:12px}
+.rb-input{width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border-radius:8px;border:1px solid #ccc}
+.rb-form-btn{width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<div class="rb-wrap">
+  <div class="rb-hero">
+    <h1 style="font-size:22px;font-weight:500;margin:0 0 8px;color:#04342C">Your waste, your reward</h1>
+    <p style="font-size:15px;line-height:1.6;color:#085041;margin:0 0 4px;">Cleaner neighbourhoods and less plastic in landfills, one reward at a time.</p>
+    <a href="#join" class="rb-btn">Join the waitlist</a>
+  </div>
+
+  <div style="padding:1.5rem 0 0.5rem;">
+    <div class="rb-card">
+      <p style="font-weight:500;font-size:15px;margin:0 0 4px;">Foot traffic for shopkeepers</p>
+      <p style="font-size:13px;color:#555;margin:0;">Reward pickup points bring more customers past your storefront.</p>
+    </div>
+    <div class="rb-card">
+      <p style="font-weight:500;font-size:15px;margin:0 0 4px;">Lower cleanup costs for the city</p>
+      <p style="font-size:13px;color:#555;margin:0;">Smart bins cut litter and reduce municipal collection effort.</p>
+    </div>
+    <div class="rb-card">
+      <p style="font-weight:500;font-size:15px;margin:0 0 4px;">Less plastic in landfills</p>
+      <p style="font-size:13px;color:#555;margin:0;">Every rewarded deposit is one more item diverted from waste sites.</p>
+    </div>
+  </div>
+
+  <div id="join" style="background:#F1EFE8;border-radius:12px;padding:1.25rem;margin:0.5rem 0 1.5rem;">
+    <p style="font-weight:500;font-size:15px;margin:0 0 4px;">Get on the waitlist</p>
+    <p style="font-size:13px;color:#555;margin:0 0 12px;">For shopkeepers and municipal bodies interested in piloting Reward Bins.</p>
+    <form id="rb-form" novalidate>
+      <label for="rb-name" class="sr-only">Name</label>
+      <input id="rb-name" class="rb-input" type="text" placeholder="Name" />
+      <label for="rb-email" class="sr-only">Email address</label>
+      <input id="rb-email" class="rb-input" type="email" placeholder="Email address" />
+      <div id="rb-error" style="font-size:13px;color:#A32D2D;min-height:16px;margin-bottom:6px;"></div>
+      <button type="submit" class="rb-btn rb-form-btn">Join the waitlist</button>
+      <div id="rb-success" style="font-size:13px;color:#0F6E56;margin-top:8px;"></div>
+    </form>
+  </div>
+
+  <div style="border-top:0.5px solid #ddd;padding-top:1rem;text-align:center;">
+    <p style="font-size:12px;color:#888;margin:0 0 4px;">Reward Bins &middot; Built for cleaner cities</p>
+    <p style="font-size:12px;color:#888;margin:0;"><a href="#" style="color:#0F6E56;text-decoration:none;">Contact</a> &middot; <a href="#" style="color:#0F6E56;text-decoration:none;">Privacy</a></p>
+  </div>
+</div>
+<script>
+document.getElementById('rb-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('rb-email').value.trim();
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!emailOk){
+    document.getElementById('rb-error').textContent = 'Enter a valid email address';
+    document.getElementById('rb-success').textContent = '';
+    return;
+  }
+  document.getElementById('rb-error').textContent = '';
+  document.getElementById('rb-success').textContent = 'Thanks! You are on the waitlist.';
+  document.getElementById('rb-email').value = '';
+  document.getElementById('rb-name').value = '';
+});
+</script>
